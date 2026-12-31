@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safety-kpi-compliance-bi"
+version = "0.1.0"
+description = "Synthetic safety Key Performance Indicator (KPI), incident management, and contractor compliance Business Intelligence (BI) kit: 3-phase Extract-Transform-Load (ETL) into SQLite, Leader Downlines rollups, and Power BI Data Analysis Expressions (DAX) measures."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Jay Lois", email = "lois4801@gmail.com" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+safety-kpi-bi = "safety_kpi_compliance_bi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
