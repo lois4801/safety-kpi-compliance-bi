@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="safety-kpi-compliance-bi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#78350F">
+        <animate attributeName="stop-color" values="#78350F;#B45309;#78350F;#78350F" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="55%" stop-color="#B45309">
+        <animate attributeName="stop-color" values="#B45309;#78350F;#78350F;#B45309" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#78350F">
+        <animate attributeName="stop-color" values="#78350F;#78350F;#B45309;#78350F" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-1 0; 1 0" dur="6.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <clipPath id="card"><rect x="1" y="1" width="998" height="238" rx="28"/></clipPath>
+    <clipPath id="titleReveal">
+      <rect x="64" y="76" width="0" height="64">
+        <animate attributeName="width" values="0;880;880" keyTimes="0;0.45;1" dur="2.2s" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1000" height="240" rx="28" fill="url(#bg)"/>
+    <rect width="1000" height="240" fill="url(#sheen)"/>
+    <circle cx="885" cy="48" r="120" fill="#F59E0B" opacity="0.09">
+      <animate attributeName="r" values="112;128;112" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="930" cy="195" r="88" fill="#FBBF24" opacity="0.08"/>
+    <rect x="64" y="34" width="430" height="30" rx="15" fill="rgba(15,23,42,0.06)" stroke="rgba(15,23,42,0.12)"/>
+    <circle cx="82" cy="49" r="4.5" fill="#F59E0B">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="96" y="54" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="13" font-weight="600" fill="#B45309">Synthetic Safety &amp; Compliance BI</text>
+    <g clip-path="url(#titleReveal)">
+      <text x="64" y="124" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8" fill="url(#titleGrad)">safety-kpi-compliance-bi</text>
+    </g>
+    <text x="64" y="164" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="16.5" font-weight="500" fill="#334155">Safety KPIs • SCLM Tagging • Leader Downlines • Contractor Scorecards • Power BI DAX</text>
+    <rect x="64" y="192" width="180" height="4" rx="2" fill="url(#titleGrad)"/>
+    <text x="936" y="200" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="600" fill="#334155" opacity="0.85">Jay Lois • Public Technical Proof</text>
+  </g>
+  <rect x="1" y="1" width="998" height="238" rx="28" fill="none" stroke="rgba(15,23,42,0.12)" stroke-width="1.5"/>
+</svg>
