@@ -1,4 +1,4 @@
-"""Synthetic safety Key Performance Indicator (KPI) and contractor compliance Business Intelligence (BI) package."""
+"""Synthetic safety Key Performance Indicator (KPI) and contractor compliance Business Intelligence (BI) kit."""
 
 from .engine import classify_sclm, downline_ids, rate, run_pipeline
 from .generator import generate_all
