@@ -1,0 +1,91 @@
+// Power BI Data Analysis Expressions (DAX) measures for the synthetic safety semantic model.
+// Tables expected from the Phase 3 load:
+//   stg_events, stg_exposure_hours, stg_inspections, stg_leaders, stg_contractors
+// Relationships:
+//   stg_events[leader_id]            -> stg_leaders[leader_id]
+//   stg_exposure_hours[leader_id]    -> stg_leaders[leader_id]
+//   stg_inspections[leader_id]       -> stg_leaders[leader_id]
+//   stg_events[contractor_id]        -> stg_contractors[contractor_id]
+// Leader Downlines: relate a disconnected slicer table 'LeaderPicker'[leader_id]
+// to stg_leaders through a bridge table 'LeaderDownlineBridge'[ancestor_id, descendant_id].
+
+Exposure Hours = SUM ( stg_exposure_hours[hours] )
+
+Recordable Cases = SUM ( stg_events[is_recordable] )
+
+Days Away, Restricted, or Transferred (DART) Cases = SUM ( stg_events[is_dart] )
+
+Lost Time Cases = SUM ( stg_events[is_lost_time] )
+
+Days Lost or Restricted = SUM ( stg_events[days_away] ) + SUM ( stg_events[days_restricted] )
+
+Near Miss Count = CALCULATE ( COUNTROWS ( stg_events ), stg_events[event_type] = "near_miss" )
+
+Hazard Identification Count = CALCULATE ( COUNTROWS ( stg_events ), stg_events[event_type] = "hazard_identification" )
+
+// Occupational Safety and Health Administration (OSHA) base: 200,000 hours worked.
+Total Recordable Incident Rate (TRIR) =
+DIVIDE ( [Recordable Cases] * 200000, [Exposure Hours], 0 )
+
+DART Rate =
+DIVIDE ( [Days Away, Restricted, or Transferred (DART) Cases] * 200000, [Exposure Hours], 0 )
+
+Lost Time Rate =
+DIVIDE ( [Lost Time Cases] * 200000, [Exposure Hours], 0 )
+
+Severity Rate =
+DIVIDE ( [Days Lost or Restricted] * 200000, [Exposure Hours], 0 )
+
+Near Miss Rate =
+DIVIDE ( [Near Miss Count] * 200000, [Exposure Hours], 0 )
+
+Hazard Identification Rate =
+DIVIDE ( [Hazard Identification Count] * 200000, [Exposure Hours], 0 )
+
+Inspection Completion Rate =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( stg_inspections ), stg_inspections[completed] = 1 ),
+    CALCULATE ( COUNTROWS ( stg_inspections ), stg_inspections[planned] = 1 ),
+    0
+)
+
+// Leader Downlines rollup: include the selected leader and every descendant.
+Leader Downlines Recordable Cases =
+VAR SelectedLeaders = VALUES ( LeaderPicker[leader_id] )
+VAR Downline =
+    CALCULATETABLE (
+        VALUES ( LeaderDownlineBridge[descendant_id] ),
+        LeaderDownlineBridge[ancestor_id] IN SelectedLeaders
+    )
+RETURN
+    CALCULATE ( [Recordable Cases], stg_events[leader_id] IN Downline )
+
+Serious Injury or Fatality Potential Events =
+CALCULATE (
+    COUNTROWS ( stg_events ),
+    stg_events[sclm_class] IN { "LSIF", "PSIF", "HSIF" }
+)
+
+Contractor Compliance Score =
+VAR Insurance = IF ( SELECTEDVALUE ( stg_contractors[insurance_current] ) = 1, 100, 0 )
+VAR Deficiencies = MAX ( 0, 100 - 15 * SELECTEDVALUE ( stg_contractors[open_deficiencies] ) )
+VAR StatusScore =
+    SWITCH (
+        SELECTEDVALUE ( stg_contractors[prequalification_status] ),
+        "approved", 100,
+        "conditional", 60,
+        "deficient", 20,
+        0
+    )
+RETURN
+    0.25 * Insurance
+        + 0.30 * SELECTEDVALUE ( stg_contractors[safety_program_score] )
+        + 0.20 * SELECTEDVALUE ( stg_contractors[training_compliance_pct] )
+        + 0.15 * Deficiencies
+        + 0.10 * StatusScore
+
+Workflow Bottleneck Count =
+CALCULATE (
+    COUNTROWS ( stg_events ),
+    stg_events[workflow_status] IN { "not_submitted", "cannot_be_submitted", "missing_report" }
+)
